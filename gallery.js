@@ -265,11 +265,13 @@ slidesTrack.addEventListener("click", (event) => {
 // v25: copy email button
 (() => {
   const btn=document.querySelector('.copy-email');if(!btn)return;
+  btn.setAttribute('aria-live','polite');
+  const reset=()=>{setTimeout(()=>{btn.textContent='Copy email';},1800);};
   btn.addEventListener('click',async()=>{
-    const email=btn.dataset.email;
+    const email=btn.dataset.email;let ok=true;
     try{await navigator.clipboard.writeText(email);}catch{
-      const t=document.createElement('textarea');t.value=email;document.body.append(t);t.select();document.execCommand('copy');t.remove();
+      try{const t=document.createElement('textarea');t.value=email;t.setAttribute('readonly','');t.style.position='absolute';t.style.left='-9999px';document.body.append(t);t.select();ok=document.execCommand('copy');t.remove();}catch{ok=false;}
     }
-    btn.textContent='Copied';setTimeout(()=>{btn.textContent='Copy email';},1600);
+    btn.textContent=ok?'Copied ✓':'Press Ctrl+C';reset();
   });
 })();
