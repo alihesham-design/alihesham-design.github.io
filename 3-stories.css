@@ -1,0 +1,30 @@
+.story-landing{background:#1c1b19;color:#f6f0e7;padding:clamp(48px,7vw,100px) 0;border-bottom:1px solid #ffffff25}
+.story-intro{display:grid;grid-template-columns:1.3fr 1fr;gap:48px;align-items:end;margin-bottom:40px}
+.story-eyebrow,.story-heading>span,.story-index>span{font:500 .8rem/1.5 var(--mono);letter-spacing:.08em;color:#b9fc63}
+.story-intro h2{font:600 clamp(2.5rem,5vw,4.7rem)/1.03 var(--body);letter-spacing:-.045em;margin-top:20px}
+.story-intro h2 em{font-family:var(--serif);font-weight:400}
+.story-intro>p{max-width:32rem;color:#d9ccbb;font-size:1.1rem;line-height:1.7}
+.story-pair{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,3vw,40px);align-items:start}
+.story-card{min-width:0}
+.story-art{display:block;overflow:hidden;border-radius:12px;background:#211d1b}
+.story-art img{width:100%;height:auto;display:block}
+.story-art:focus-visible{outline-color:#b9fc63}
+.story-heading{padding:24px 0 20px}
+.story-heading>span{font-size:.75rem;color:#c8c0b4}
+.story-heading h3{font:600 clamp(1.65rem,2.5vw,2.3rem)/1.2 var(--body);letter-spacing:-.035em;margin-top:8px}
+.story-details{border-top:1px solid #ffffff35;border-bottom:1px solid #ffffff35}
+.story-details summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:18px 0;font-weight:600;cursor:pointer}
+.story-details summary::-webkit-details-marker{display:none}
+.story-details summary span{font-size:1.6rem;color:#b9fc63;transition:transform .2s}
+.story-details[open] summary span{transform:rotate(45deg)}
+.story-body{padding:6px 0 28px;color:#d9ccbb}
+.story-lead{font-size:1.3rem;color:#f6f0e7;margin-bottom:24px}
+.story-body dl{display:grid;grid-template-columns:110px 1fr;gap:18px 22px;font-size:1rem}
+.story-body dt{color:#b9fc63;font-weight:600}
+.story-body dd{margin:0;color:#d9ccbb}
+.story-body>a{display:inline-block;margin-top:28px;color:#f6f0e7;text-decoration-thickness:1px}
+.story-index{display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px;margin-top:40px;padding-top:24px;border-top:1px solid #ffffff20}
+.story-index>span{margin-right:auto}
+.story-index a{font-size:.95rem;text-underline-offset:5px}
+@media(max-width:640px){.story-intro{grid-template-columns:1fr;gap:24px}.story-pair{grid-template-columns:1fr;gap:36px}.story-body dl{grid-template-columns:1fr;gap:6px}.story-body dd{margin-bottom:16px}.story-index{gap:18px}.story-index>span{flex-basis:100%}.story-heading>span{font-size:.75rem}}
+@media(prefers-reduced-motion:reduce){.story-details summary span{transition:none}}
