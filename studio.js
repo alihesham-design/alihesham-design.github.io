@@ -3,20 +3,28 @@ const menu=document.querySelector('#directory'),button=document.querySelector('.
 button.onclick=()=>{menu.showModal();button.setAttribute('aria-expanded','true')};
 menu.onclick=e=>{if(e.target.closest('button,a')||e.target===menu)menu.close()};
 menu.onclose=()=>button.setAttribute('aria-expanded','false');
-const editions=[...document.querySelectorAll('.edition')],indicator=document.querySelector('.page-turn output');
+const prints=document.querySelector('.print-stack');
+const cards=[...prints.children],indicator=document.querySelector('.print-controls output');
 let page=0;
 function turn(direction){
- page=(page+direction+editions.length)%editions.length;
- editions.forEach((el,i)=>el.hidden=i!==page);
- indicator.textContent='0'+(page+1)+' / 02';
- if(matchMedia('(prefers-reduced-motion:no-preference)').matches){
-  [...editions[page].children].forEach((tile,i)=>tile.animate(
-    [{opacity:.25,transform:'translateY('+direction*22+'px)'},{opacity:1,transform:'none'}],
-    {duration:380,delay:i*55,fill:'backwards',easing:'cubic-bezier(.2,.7,.2,1)'}));
- }
+ page=(page+direction+cards.length)%cards.length;
+ cards.forEach((card,i)=>{
+  const distance=(i-page+cards.length)%cards.length;
+  card.dataset.layer=distance===cards.length-1?7:Math.min(distance,2);
+  card.inert=i!==page;
+ });
+ indicator.querySelector('small').textContent='0'+(page+1)+' / 08';
+ indicator.lastChild.textContent=' '+cards[page].getAttribute('aria-label');
 }
-document.querySelectorAll('.page-turn button').forEach((el,i)=>el.onclick=()=>turn(i?1:-1));
-const prints=document.querySelector('.editions');
+document.querySelectorAll('.print-controls button').forEach((el,i)=>el.onclick=()=>turn(i?1:-1));
+document.querySelector('.folio').addEventListener('keydown',e=>{
+ if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
+   e.preventDefault();
+   const focusCard=prints.contains(e.target);
+   turn(e.key==='ArrowLeft'?-1:1);
+   if(focusCard)cards[page].focus({preventScroll:true});
+ }
+});
 let start;
 prints.addEventListener('touchstart',e=>start=e.touches.length===1?e.touches[0]:null,{passive:true});
 prints.addEventListener('touchend',e=>{
