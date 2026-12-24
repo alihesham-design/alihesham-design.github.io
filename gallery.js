@@ -185,6 +185,20 @@ slidesTrack.addEventListener("click", (event) => {
 
 
 
+for (const button of document.querySelectorAll(".video-play")) {
+  const player=button.parentElement.querySelector("video");
+  player.addEventListener("play",()=>{button.hidden=true;});
+  player.addEventListener("pause",()=>{button.hidden=false;});
+  player.addEventListener("ended",()=>{button.hidden=false;});
+  button.addEventListener("click",async()=>{
+    try {
+      await player.play();
+    } catch {
+      player.controls=true;
+      button.hidden=true;
+    }
+  });
+}
 
 
 (() => {
@@ -204,7 +218,7 @@ slidesTrack.addEventListener("click", (event) => {
 // Section-specific generative textures, painted only while their section is visible.
 (() => {
  const reduced=matchMedia('(prefers-reduced-motion:reduce)');
- const hosts=[...document.querySelectorAll('.visual-project,.work-title,.poster-title,#biography,.profile-footer')].filter(host=>!host.matches('[data-project="coffee-social"],#campaign-motion,.profile-footer'));
+ const hosts=[...document.querySelectorAll('.visual-project,.work-title,.poster-title,#biography,.profile-footer')].filter(host=>!host.matches('[data-project="coffee-social"],#campaign-motion'));
  const states=hosts.map((host,i)=>{host.classList.add('visual-field-host');const c=document.createElement('canvas');c.className='section-field';c.setAttribute('aria-hidden','true');host.prepend(c);return {host,c,ctx:c.getContext('2d'),type:host.id==='sahel-menu'?4:i%4,active:false,x:.5,y:.5,w:0,h:0};});
  function draw(s){if(!s.ctx||!s.w)return;const {ctx,w,h,type}=s;ctx.clearRect(0,0,w,h);const dark=s.host.closest('#coffee,#posters,footer');ctx.strokeStyle=dark?'rgba(194,255,107,.16)':'rgba(42,51,163,.14)';ctx.fillStyle=ctx.strokeStyle;ctx.lineWidth=1;
  const px=reduced.matches?.5:s.x,py=reduced.matches?.5:s.y;

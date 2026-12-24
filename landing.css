@@ -1,0 +1,47 @@
+/* A concise introduction followed directly by the complete capsule series. */
+.lookbook-inner { width:min(1320px,calc(100% - 104px)); grid-template-columns:1fr 1.15fr; align-items:center; gap:clamp(30px,5vw,72px); padding-block:clamp(40px,6vw,88px); }
+.identity-card { grid-column:1; grid-row:1; padding:0; }
+.identity-portrait { grid-column:2; grid-row:1; width:100%; }
+.identity-card h1 { font-size:clamp(3.4rem,6vw,6.4rem); line-height:.98; margin:20px 0 24px; }
+.identity-role { max-width:34ch; font-size:1rem; line-height:1.5; }
+.identity-bio { font-size:1.05rem; line-height:1.65; max-width:38ch; }
+.identity-links { margin-top:28px; gap:10px; }
+.identity-links a { padding:12px 20px; font-size:.95rem; }
+.identity-links a:first-child { background:#b9fc63; }
+.capsule-landing { padding-block:clamp(32px,5vw,72px); }
+.capsule-landing #capsules { margin:0; }
+.capsule-copy h2 { font:500 clamp(2.6rem,5vw,5rem)/1.05 var(--body); letter-spacing:-.045em; margin:12px 0; }
+.capsule-landing .capsule-copy { display:grid; grid-template-columns:minmax(0,1.3fr) minmax(0,1fr); gap:6px 40px; }
+.capsule-landing .capsule-copy>.case-label,.capsule-landing .capsule-copy>h2,.capsule-landing .capsule-copy>p { grid-column:1; }
+.capsule-landing .case-caption { grid-column:2; grid-row:2/4; align-self:center; }
+.capsule-landing .capsule-stage { --panel:clamp(240px,36vw,440px); }
+.capsule-landing .capsule-controls { padding:20px 22px 8px; gap:8px; }
+.capsule-landing .capsule-controls button { font-size:.9rem; padding:10px 15px; }
+.poster-study { margin-block:clamp(40px,6vw,88px); border-top:1px solid #ffffff35; padding-top:32px; }
+.poster-study-heading { margin-bottom:28px; }
+.poster-study-heading h3 { font:550 clamp(2rem,4vw,3.7rem)/1.1 var(--body); letter-spacing:-.04em; margin-top:12px; }
+.poster-study-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(20px,3vw,40px); align-items:start; }
+.poster-study-grid figure { min-width:0; margin:0; }
+.poster-study-grid .poster { display:block; width:100%; transform:none; border:0; padding:0; background:transparent; box-shadow:none; border-radius:12px; overflow:hidden; }
+.poster-study-grid .poster img { display:block; width:100%; height:auto; aspect-ratio:auto; object-fit:contain; }
+.poster-study-grid figcaption { margin-top:18px; }
+.poster-study-grid h4 { font:650 1.25rem/1.4 var(--body); margin-bottom:8px; }
+.poster-study-grid figcaption p { color:#d9ccbb; font-size:1rem; line-height:1.65; max-width:55ch; }
+@media(max-width:700px) {
+ .lookbook-inner { width:calc(100% - 36px); grid-template-columns:1fr; gap:30px; padding-block:32px 40px; }
+ .identity-card { grid-column:1; grid-row:1; }
+ .identity-portrait { grid-column:1; grid-row:2; }
+ .identity-card h1 { font-size:clamp(3rem,12vw,4.5rem); margin:14px 0 18px; }
+ .identity-card h1 span { display:inline; }
+ .identity-role { font-size:.9rem; }
+ .identity-bio { font-size:1rem; max-width:44ch; }
+ .identity-links { margin-top:22px; gap:8px; }
+ .identity-links a { padding:11px 16px; font-size:.9rem; }
+ .capsule-landing .capsule-copy { display:block; }
+ .capsule-landing .case-caption { margin-top:18px; }
+ .capsule-landing .capsule-stage { --panel:min(76vw,400px); }
+ .capsule-landing .capsule-controls { gap:7px; padding-inline:14px; }
+ .capsule-landing .capsule-controls button { font-size:.8rem; padding:10px 12px; }
+ .poster-study-grid { grid-template-columns:minmax(0,1fr); gap:32px; }
+ .poster-study-grid figcaption { margin-top:14px; }
+}
